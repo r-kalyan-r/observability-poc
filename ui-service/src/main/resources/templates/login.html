@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('/images/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .card {
+      width: 360px; margin: 8% auto; padding: 24px;
+      background: rgba(255,255,255,0.92); border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+    .row { margin: 12px 0; }
+    input { width: 100%; padding: 10px; }
+    button { width: 100%; padding: 10px; cursor: pointer; }
+    .msg { margin-top: 12px; color: #b00020; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Observability POC Login</h2>
+
+    <form method="post" action="/login">
+      <div class="row"><input name="username" placeholder="Username" required /></div>
+      <div class="row"><input name="password" type="password" placeholder="Password" required /></div>
+      <div class="row"><button type="submit">Sign in</button></div>
+    </form>
+
+    <div class="msg" th:text="${message}"></div>
+  </div>
+</body>
+</html>
